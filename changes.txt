@@ -1,3 +1,10 @@
+Version 1.27.7
+- Fix "attempt to index local 'baitinfo' (a nil value)" in FishingPlans/Baits when casting with Draenor/Shadowlands special baits: baits without an override (e.g. Arcane Lure) were treated as having a valid override and CheckBait was called with nil. ValidOverride now returns false without an override, and CheckBait ignores unknown bait ids.
+- Fix fish skill levels never being recorded for new catches (FishingDatabase AddFishie ignored skill + mods).
+- Fix the outfit switch wait never ending when the pole swap fails: it now gives up after 5 seconds and re-evaluates fishing mode.
+- Fix a possible Lua error in FishingSchools when a pool could not be identified.
+- Use method-call syntax for FBI:GetUpdateLure (macro creation) and FBI:PrintHelp (table help text).
+
 Version 1.27.6
 - Fix "GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'FishingBuddy'" errors (e.g. from the Raid module's magic fish check): LibFishing GetBuff now treats player auras as unavailable when C_Secrets.ShouldAurasBeSecret() is true or an aura's spell id is secret. LibFishing-1.0 MINOR_VERSION bumped.
 - Fix Enhance Fishing Sounds staying on (with boosted volume) after dying and releasing spirit or accepting a resurrect without fishing gear: FBI:FishingMode now checks FishingModeFrame.fishing_started instead of the always-true IsShown(), so FISHING_DISABLED_EVT restores the saved sound settings.

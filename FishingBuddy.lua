@@ -2088,7 +2088,7 @@ function FBI:PrintHelp(tab)
     if ( tab ) then
         if ( type(tab) == "table" ) then
             for _,line in pairs(tab) do
-                FBI.PrintHelp(line);
+                FBI:PrintHelp(line);
             end
         else
             -- check for a reference to another help item

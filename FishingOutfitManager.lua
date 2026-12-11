@@ -72,9 +72,11 @@ end
 
 local PoleCheck = nil;
 
-local function WaitForUpdate(self, arg1)
+local WAIT_TIMEOUT = 5;
+local function WaitForUpdate(self, elapsed)
+	self.waited = (self.waited or 0) + (elapsed or 0);
 	local hasPole = FBI:ReadyForFishing();
-	if ( hasPole == PoleCheck ) then
+	if ( hasPole == PoleCheck or self.waited >= WAIT_TIMEOUT ) then
 		self:Hide();
 		FBI:FishingMode("OutfitManager");
 	end
@@ -86,6 +88,7 @@ updateframe:SetScript("OnUpdate", WaitForUpdate);
 
 local function CheckSwitch(topole)
 	PoleCheck = topole;
+	updateframe.waited = 0;
 	updateframe:Show();
 end
 

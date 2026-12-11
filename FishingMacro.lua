@@ -114,7 +114,7 @@ end
 
 local function BuildFishingMacro()
     local _, fishing = FL:GetFishingSpellInfo();
-    local update, id, name = FBI.GetUpdateLure();
+    local update, id, name = FBI:GetUpdateLure();
     local bag, slot;
     if (update) then
         bag, slot = FL:FindThisItem(id);

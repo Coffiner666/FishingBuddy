@@ -126,7 +126,7 @@ local function CheckFishingPool(fishid, poolhint)
 		if ( not info ) then
 			info = FL:IsFishingPool(FL.SCHOOL);
 		end
-		if ( AddFishingSchool(info.kind, fishid) and FBI:GetSettingBool("ShowNewSchools") ) then
+		if ( info and AddFishingSchool(info.kind, fishid) and FBI:GetSettingBool("ShowNewSchools") ) then
 			FBI:Print(FBConstants.ADDFISHINFOMSG, info.name, GetRealZoneText());
 		end
 	end

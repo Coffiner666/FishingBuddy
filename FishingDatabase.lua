@@ -442,10 +442,7 @@ function FBI:AddFishie(color, id, name, mapId, subzone, texture, quantity, quali
 		fs[idx] = 0;
 	end
 	local skill, mods, _ = FL:GetCurrentSkill();
-	local skillcheck = 0;
-	if ( not skillcheck ) then
-		skillcheck = skill + mods;
-	end
+	local skillcheck = (skill or 0) + (mods or 0);
 
 	if ( skillcheck > 0 ) then
 		if ( not fs[idx] or skillcheck < fs[idx] ) then

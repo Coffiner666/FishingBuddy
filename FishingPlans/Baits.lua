@@ -212,7 +212,11 @@ local function CurrentSpecialBait()
 end
 
 local function ValidOverride(info, mapId, subzone)
-    local check = overrides[info.override];
+    -- baits without an override (nil == nil) must not count as valid
+    local check = info.override and overrides[info.override];
+    if not check then
+        return false
+    end
     if check == info.override then
         return true
     end
@@ -220,7 +224,10 @@ local function ValidOverride(info, mapId, subzone)
 end
 
 local function CheckBait(baitid)
-    local baitinfo = Maintainable[baitid];
+    local baitinfo = baitid and Maintainable[baitid];
+    if not baitinfo then
+        return false
+    end
     local got_bait = FL:HasBuff(baitinfo.spell)
     local baitcount = (GetItemCountFn and GetItemCountFn(baitid)) or 0
     if (baitcount > 0 and not got_bait and not baitinfo.manual) then
